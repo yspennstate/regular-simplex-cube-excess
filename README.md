@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24804857
+
 Paper: `main.tex`, `main.pdf`. Check script: `code/check_norm.py`.
 
 Let H be a Hadamard matrix of order N = n+1 whose first column is all ones. Removing that column from the rows of H
