@@ -1,0 +1,443 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pmset}{\{1,-1\}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Regular simplices in the cube]{Regular simplices in the cube and regular Hadamard matrices}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Regular simplices in the cube and regular Hadamard matrices},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{41A05, 05B20, 52B12}
+\keywords{linear interpolation, interpolation projector, cube, regular simplex, Hadamard matrix, excess, regular
+Hadamard matrix, Menon design}
+
+\begin{abstract}
+For a regular simplex with vertices at vertices of the cube $[-1,1]^n$, the projector of linear interpolation at
+its vertices has norm at most $\sqrt{n+1}$ on the continuous functions on the cube, a bound due to Nevskii, who asked
+in which dimensions it is attained. We prove that $n+1$ times this norm equals the largest excess (sum of entries)
+of a Hadamard matrix obtained from the vertex matrix by changing the signs of rows and columns. With Best's bound
+on the excess this reduces the question to one about Hadamard matrices: the bound is attained in dimension $n$ if
+and only if a regular Hadamard matrix of order $n+1$ exists. Such dimensions have the form $4u^2-1$, and they include every $u$ for which a
+Hadamard matrix of order $2u$ exists.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $Q_n=[-1,1]^n$ and let $S\subset Q_n$ be a nondegenerate simplex with vertices $v_1,\dots,v_{n+1}$. Every affine
+function on $\R^n$ is determined by its values at these vertices, and the interpolation projector
+$P_S\colon C(Q_n)\to\Pi_1(\R^n)$ sends a continuous function $f$ to the affine function that agrees with $f$ at
+$v_1,\dots,v_{n+1}$. In terms of the barycentric coordinates $\lambda_1(x),\dots,\lambda_{n+1}(x)$ of a point $x$
+with respect to $S$,
+\[
+P_Sf=\sum_{j=1}^{n+1}f(v_j)\,\lambda_j,\qquad
+\|P_S\|=\max_{x\in Q_n}\sum_{j=1}^{n+1}|\lambda_j(x)|=\max_{x\in\pmset^n}\sum_{j=1}^{n+1}|\lambda_j(x)|,
+\]
+where $\|P_S\|$ is the operator norm for the maximum norm on $C(Q_n)$; the second formula, and the reduction of the
+maximum to the vertices of the cube, are in Nevskii's survey~\cite[(1.6)]{Nev24}. The least value $\theta_n$ of
+$\|P_S\|$ over all nondegenerate simplices $S\subset Q_n$ has been studied for many years by Nevskii, Ukhalov and
+their students; see~\cite{Nev24} and~\cite{NU24} for the present state of knowledge.
+
+A natural family of simplices comes from Hadamard matrices. A Hadamard matrix of order $N$ is an $N\times N$ matrix
+$H$ with entries $\pm1$ and $HH^{\mathsf T}=NI$. By~\cite[Section~1]{Nev24} (Nevskii attributes the equivalence to
+Hudelson, Klee and Larman), a regular $n$-dimensional simplex whose vertices are vertices of $Q_n$ exists if and only if
+there is a Hadamard matrix of order $n+1$: if the first column of $H$ consists of ones, the rows of $H$ with that
+entry removed are the vertices of such a simplex, and every such simplex arises in this way. We write $S_H$ for this
+simplex.
+
+The bound we study is the following. Every regular simplex $S$ with vertices at vertices of $Q_n$ satisfies
+\begin{equation}\label{eq:nev}
+\|P_S\|\le\sqrt{n+1};
+\end{equation}
+this is Theorem~4.1 of Nevskii's survey~\cite{Nev24}, and Nevskii and Ukhalov~\cite[(8.3)]{NU24} list several proofs
+of it. Equality holds for every such simplex when $n=3$ and for some but not all of them when $n=15$, while for $n=7$
+and $n=23$ the norms computed for all Hadamard matrices of orders $8$ and $24$ are $5/2$, and $14/3$ or $9/2$, below
+$\sqrt8$ and $\sqrt{24}$~\cite[Section~4]{Nev24}. Nevskii and Ukhalov~\cite[Section~8]{NU24} describe the equality
+as one that may hold for all regular simplices, for some of them, or for none, and Nevskii states that the full
+description of the dimensions $n$ in which some regular simplex attains~\eqref{eq:nev} is open~\cite[Section~4,
+p.~20]{Nev24}. The table of bounds in~\cite[Section~4]{Nev24} records $\theta_3=2$, $\theta_7=5/2$ and
+$\theta_{11}\le3$.
+
+On the side of Hadamard matrices, the excess of $H$ is the sum of its entries. Best~\cite{Best} proved that the
+excess of a Hadamard matrix of order $N$ is at most $N\sqrt N$ (we use the statement as given
+in~\cite[(1)]{XXS}). The bound can be attained only when $N$ is a square, and then exactly by the regular Hadamard
+matrices, those with all row sums and all column sums equal~\cite[Proposition~1.1]{HMS}. A regular Hadamard matrix
+has order $4u^2$ and row sums $\pm2u$~\cite[Section~1]{HMS}. By a lemma of Seberry quoted
+in~\cite[Lemma~1]{XXS}, its existence in order $4u^2$ is equivalent to that of a symmetric design with parameters
+$(4u^2,2u^2+u,u^2+u)$. Xia, Xia and Seberry~\cite{XXS} list the odd values $u<1000$ for which a regular Hadamard
+matrix of order $4u^2$ was known in 2003 and prove existence for several infinite families, and Hirasaka, Momihara
+and Suda~\cite{HMS} study which Hadamard matrices become regular after changing the signs of rows and columns, the
+question that turns out to govern~\eqref{eq:nev}.
+
+We prove that the two subjects meet in a single identity. Theorem~\ref{thm:excess} states that $(n+1)\|P_{S_H}\|$
+equals the largest excess of a matrix obtained from $H$ by multiplying some rows and some columns by $-1$. With
+Best's bound this gives a second proof of~\eqref{eq:nev} and identifies its case of equality
+(Corollary~\ref{cor:eq}). It reduces Nevskii's question to the existence of regular Hadamard matrices: the bound~\eqref{eq:nev}
+is attained in dimension $n$ if and only if a regular Hadamard matrix of order $n+1$ exists
+(Theorem~\ref{thm:dims}). So the dimensions are the numbers
+$4u^2-1$ for which a regular Hadamard matrix of order $4u^2$ exists. By the constructions of~\cite{XXS} and
+Proposition~\ref{prop:families} below there are infinitely many of them, among them $4u^2-1$ for every $u$ for which
+a Hadamard matrix of order $2u$ exists. That $n+1$ must be a square already follows from Nevskii's estimates on
+the ball~\cite[Section~4 and Corollary~9.1]{Nev24}; the new part is the criterion. Whether every $u$ occurs is the
+question whether a regular Hadamard matrix exists in every order $4u^2$ (Section~\ref{sec:dims}). For $n=1$ the only simplex is the
+segment $[-1,1]$, and the projector has norm $\theta_1=1$, below $\sqrt2$ (see~\cite[Section~6]{NU24}). So $n=1$ is
+not one of these dimensions, although it is listed with $n=3$ in~\cite[Section~4]{Nev24} and~\cite[Section~8]{NU24}, and
+the first one is $n=3$.
+
+The absorption index of simplices in the cube and the minimal norm $\theta_n$, two other quantities from the same
+programme of Nevskii and Ukhalov, are studied in~\cite{ShPerfect,ShTwo}.
+
+Section~\ref{sec:excess} proves the identity and works it out for $n=3$, Section~\ref{sec:dims} describes the
+dimensions and gives two constructions, and Section~\ref{sec:values} lists the values for small orders. A table of
+symbols is at the end.
+
+\section{The norm is an excess}\label{sec:excess}
+
+Throughout, $N=n+1\ge2$ and vectors in $\R^N$ are indexed from $1$ to $N$. For $s\in\pmset^N$ let $D_s$ be the
+diagonal matrix with diagonal $s$.
+
+\begin{definition}\label{def:excess}
+The \emph{excess} of an $N\times N$ matrix $A$ is $E(A)=\one^{\mathsf T}A\one$, the sum of its entries. The
+\emph{switching class} of a Hadamard matrix $H$ is the set of matrices $D_sHD_t$ with $s,t\in\pmset^N$; every
+member is again a Hadamard matrix. The \emph{switching excess} of $H$ is
+\[
+\sigma(H)=\max_{s,t\in\pmset^N}E(D_sHD_t)=\max_{s,t\in\pmset^N}s^{\mathsf T}Ht .
+\]
+A Hadamard matrix $G$ is \emph{regular} if $G\one=r\one$ and $G^{\mathsf T}\one=r\one$ for some real $r$.
+\end{definition}
+
+The switching excess does not change if the rows or columns of $H$ are permuted, since a permutation only relabels
+the pairs $(s,t)$. Since $\|w\|_1=\max_{s\in\pmset^N}s^{\mathsf T}w$ for $w\in\R^N$, we also have
+\begin{equation}\label{eq:sigmaL1}
+\sigma(H)=\max_{t\in\pmset^N}\|Ht\|_1 .
+\end{equation}
+
+In~\cite{Nev24} the column of ones is the last one. Permuting columns changes neither the simplex, up to a
+symmetry of $Q_n$, nor $\sigma(H)$, so the two conventions give the same results.
+
+\begin{theorem}\label{thm:excess}
+Let $H$ be a Hadamard matrix of order $N=n+1\ge2$ whose first column consists of ones, and let $S_H$ be the simplex
+whose vertices $v_1,\dots,v_N\in\pmset^n$ are the rows of $H$ with the first entry removed. Then
+\[
+N\,\|P_{S_H}\|=\sigma(H).
+\]
+\end{theorem}
+
+\begin{proof}
+The idea is that the barycentric coordinates of a point $x$ are the entries of $H(1,x)$ divided by $N$, so the norm
+becomes the largest $\ell_1$ norm of $Ht$ over sign vectors $t$, which is~\eqref{eq:sigmaL1}.
+
+Write $h_j=(1,v_j)$ for the $j$-th row of $H$, and for $x\in\R^n$ put $y=(1,x)\in\R^N$. The barycentric
+coordinates of $x$ are the unique numbers $\lambda_j(x)$ with $\sum_j\lambda_j(x)h_j=y$, that is,
+$H^{\mathsf T}\lambda(x)=y$; they are unique because $H$ is invertible. Since $HH^{\mathsf T}=NI$ we have
+$H^{\mathsf T}H=NI$ as well, so $\lambda(x)=N^{-1}Hy$ satisfies $H^{\mathsf T}\lambda(x)=N^{-1}H^{\mathsf T}Hy=y$.
+Hence
+\[
+\lambda_j(x)=\frac1N\langle h_j,(1,x)\rangle\qquad(j=1,\dots,N),
+\]
+which is also the formula for $\lambda_j$ in the proof of~\cite[Theorem~4.1]{Nev24}. By the vertex formula for the norm,
+\[
+N\|P_{S_H}\|=\max_{x\in\pmset^n}\sum_{j=1}^N|\langle h_j,(1,x)\rangle|=\max_{x\in\pmset^n}\|H(1,x)\|_1 .
+\]
+The vectors $(1,x)$ with $x\in\pmset^n$ are exactly the vectors $t\in\pmset^N$ with $t_1=1$, and
+$\|H(-t)\|_1=\|Ht\|_1$, so the maximum over these $t$ equals the maximum over all $t\in\pmset^N$. By~\eqref{eq:sigmaL1}
+this is $\sigma(H)$, which proves the theorem.
+\end{proof}
+
+The next statement is the case of equality in Best's bound, written for switching classes. We include the short
+proof so that the condition for equality is visible.
+
+\begin{corollary}\label{cor:eq}
+Let $H$ be a Hadamard matrix of order $N\ge2$. Then $\sigma(H)\le N\sqrt N$, with equality if and only if the
+switching class of $H$ contains a regular Hadamard matrix. In particular, for $H$ and $S_H$ as in
+Theorem~\ref{thm:excess},
+\[
+\|P_{S_H}\|\le\sqrt N,
+\]
+with equality if and only if some matrix $D_sHD_t$ is regular.
+\end{corollary}
+
+\begin{proof}
+For $s,t\in\pmset^N$, the Cauchy--Schwarz inequality and $\|Ht\|_2^2=t^{\mathsf T}H^{\mathsf T}Ht=N\|t\|_2^2=N^2$ give
+\[
+s^{\mathsf T}Ht\le\|s\|_2\,\|Ht\|_2=\sqrt N\cdot N .
+\]
+Suppose equality holds for some $s,t$. Equality in the Cauchy--Schwarz inequality forces $Ht=cs$ for some $c\ge0$,
+and comparing lengths gives $c=\sqrt N$. Put $G=D_sHD_t$. Then $G\one=D_sHt=\sqrt N\,D_ss=\sqrt N\,\one$, and since
+$G^{\mathsf T}G=NI$,
+\[
+G^{\mathsf T}\one=\frac1{\sqrt N}G^{\mathsf T}G\one=\frac{N}{\sqrt N}\one=\sqrt N\,\one ,
+\]
+so $G$ is regular. Conversely, let $G=D_sHD_t$ be regular with $G\one=r\one$ and $G^{\mathsf T}\one=r\one$. Then
+$Nr^2=\|G\one\|_2^2=N^2$, so $r=\pm\sqrt N$, and replacing $s$ by $-s$ if necessary we may take $r=\sqrt N$. Then
+$s^{\mathsf T}Ht=\one^{\mathsf T}G\one=N\sqrt N$. The statement about $\|P_{S_H}\|$ follows from
+Theorem~\ref{thm:excess}.
+\end{proof}
+
+\begin{remark}
+The inequality $\|P_{S_H}\|\le\sqrt N$ is Nevskii's~\eqref{eq:nev}. His proof uses the identity
+$\sum_j\lambda_j(x)^2=(\|x\|^2+1)/(n+1)$~\cite[(4.4)]{Nev24}, which equals $1$ at the vertices of the cube, and the
+Cauchy--Schwarz inequality; it is the same computation. What Theorem~\ref{thm:excess} adds is that the norm is a
+quantity studied in its own right for Hadamard matrices, so that the case of equality and the values for small
+orders can be read off from that theory.
+\end{remark}
+
+\begin{example}\label{ex:n3}
+Take $N=4$ and the Sylvester matrix whose rows are $h_1=(1,1,1,1)$, $h_2=(1,-1,1,-1)$, $h_3=(1,1,-1,-1)$ and
+$h_4=(1,-1,-1,1)$. The simplex $S_H$ is the regular tetrahedron in $Q_3$ with vertices $(1,1,1)$, $(-1,1,-1)$,
+$(1,-1,-1)$ and $(-1,-1,1)$. At the vertex $x=(-1,-1,-1)$ of the cube put $t=(1,x)=(1,-1,-1,-1)$. Then
+$Ht=(-2,2,2,2)$, so the barycentric coordinates of $x$ are $\lambda(x)=Ht/4=(-\tfrac12,\tfrac12,\tfrac12,\tfrac12)$;
+indeed $-\tfrac12(1,1,1)+\tfrac12\bigl((-1,1,-1)+(1,-1,-1)+(-1,-1,1)\bigr)=(-1,-1,-1)$. Hence
+$\|P_{S_H}\|\ge\|Ht\|_1/4=2=\sqrt4$, and by Corollary~\ref{cor:eq} the norm is exactly $2$, the value
+$\theta_3=2$ of~\cite[Section~4]{Nev24}. The equality case of the proof of Corollary~\ref{cor:eq} produces the regular
+matrix $G=D_sHD_t$ with $s=(-1,1,1,1)$: its rows are $(-1,1,1,1)$, $(1,1,-1,1)$, $(1,-1,1,1)$ and $(1,1,1,-1)$, and
+every row sum and every column sum of $G$ is $2$.
+\end{example}
+
+\section{The dimensions in which the bound is attained}\label{sec:dims}
+
+\begin{theorem}\label{thm:dims}
+For an integer $n\ge1$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] There is a regular simplex $S$ whose vertices are vertices of $Q_n$ with $\|P_S\|=\sqrt{n+1}$.
+\item[(b)] There is a regular Hadamard matrix of order $n+1$.
+\end{enumerate}
+If they hold, then $n+1=4u^2$ for an integer $u\ge1$, and in particular $n\ge3$.
+\end{theorem}
+
+The condition that $n+1$ be a square also follows from~\cite{Nev24}. After~\cite[Theorem~4.1]{Nev24}, Nevskii
+improves the estimate by interpolation on the ball: $\|P_S\|\le\|P_S\|_{B_n}=p_n\le\sqrt{n+1}$, where $B_n$ is the ball circumscribed about the cube and $p_n$ depends
+only on $n$. By~\cite[Theorem~9.1 and Corollary~9.1]{Nev24}, $p_n$ is the minimal projector norm on $B_n$ and equals
+$\sqrt{n+1}$ only when $\sqrt{n+1}$ is an integer. Equality in~\eqref{eq:nev} therefore forces $n+1$ to be a square.
+What Theorem~\ref{thm:dims} adds is the criterion (b).
+
+\begin{proof}
+Let $N=n+1$. Assume (a). By~\cite[Section~1]{Nev24}, the matrix whose $j$-th row is $(1,v_j)$, where $v_j$ are the
+vertices of $S$, is a Hadamard matrix $H$ of order $N$ with first column of ones, and $S=S_H$. By
+Corollary~\ref{cor:eq}, some $D_sHD_t$ is regular, which is (b).
+
+Assume (b) and let $G$ be regular. Multiplying each row of $G$ by its first entry gives a matrix $H=D_sG$ whose
+first column consists of ones; it is a Hadamard matrix in the switching class of $G$. By~\cite[Section~1]{Nev24},
+$S_H$ is a regular simplex with vertices at vertices of $Q_n$, and by Corollary~\ref{cor:eq},
+$\|P_{S_H}\|=\sqrt N$. This is (a).
+
+For the last statement, the proof of Corollary~\ref{cor:eq} shows that the common row sum $r$ of a regular
+Hadamard matrix satisfies $r^2=N$. Since $r$ is an integer, $N$ is a perfect square. The order of a Hadamard matrix
+is $1$, $2$ or a multiple of $4$~\cite[Section~1]{Nev24}; here $N\ge2$, and $N=2$ is not a square, so $4\mid N=r^2$.
+Then $r$ is even, $r=2u$, and $N=4u^2$.
+\end{proof}
+
+So the set of dimensions asked for in~\cite[Section~4]{Nev24} is
+\[
+\mathcal D=\{\,4u^2-1:\ u\ge1\text{ and a regular Hadamard matrix of order }4u^2\text{ exists}\,\}.
+\]
+Whether every $u\ge1$ occurs is, by Theorem~\ref{thm:dims}, the same question as whether a regular Hadamard
+matrix exists in every order $4u^2$, or equivalently a symmetric design with parameters
+$(4u^2,2u^2+u,u^2+u)$~\cite[Lemma~1]{XXS}. The list in~\cite{XXS} shows how far the constructions reach. The
+following two constructions are of a kind long used for Hadamard matrices, and we include their short proofs.
+
+\begin{proposition}\label{prop:families}
+\begin{enumerate}
+\item[(i)] If a Hadamard matrix of order $q\ge2$ exists, then a regular Hadamard matrix of order $q^2$ exists, so
+$q^2-1\in\mathcal D$.
+\item[(ii)] If $G$ and $G'$ are regular Hadamard matrices of orders $N$ and $N'$, then the Kronecker product
+$G\otimes G'$ is a regular Hadamard matrix of order $NN'$. Hence $\mathcal D+1$ is closed under multiplication.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $K$ be a Hadamard matrix of order $q$. Multiplying columns by $-1$ we may assume that its first row is
+$\one^{\mathsf T}$. Index the rows $k_0,\dots,k_{q-1}$ of $K$ by $\mathbb Z/q\mathbb Z$, with $k_0=\one^{\mathsf
+T}$, and put $C_i=k_i^{\mathsf T}k_i$, a symmetric $q\times q$ matrix with entries $\pm1$. Orthogonality of the rows
+gives $C_iC_j=k_i^{\mathsf T}(k_ik_j^{\mathsf T})k_j=0$ for $i\ne j$ and $C_i^2=qC_i$, and
+$\sum_iC_i=K^{\mathsf T}K=qI$. Let $G$ be the $q^2\times q^2$ matrix made of $q\times q$ blocks, with block
+$G_{a,b}=C_{b-a}$ for $a,b\in\mathbb Z/q\mathbb Z$. The block $(a,c)$ of $GG^{\mathsf T}$ is
+\[
+\sum_bC_{b-a}C_{b-c}=\begin{cases}\sum_iC_i^2=q\sum_iC_i=q^2I,&a=c,\\ 0,&a\ne c,\end{cases}
+\]
+since for $a\ne c$ the two indices $b-a$ and $b-c$ are always different. So $G$ is a Hadamard matrix of order $q^2$.
+The block $C_0$ is the all-ones matrix, with row sums $q$, and for $i\ne0$ the row sums of $C_i$ are
+$k_i^{\mathsf T}(k_i\one)=0$ because $k_i\one=\langle k_i,k_0\rangle=0$. Each block row of $G$ contains $C_0$ exactly
+once, so every row sum of $G$ is $q$. Each block column of $G$ also contains every $C_i$ exactly once, and the column
+sums of the symmetric matrix $C_i$ are its row sums, so every column sum of $G$ is $q$ as well. Thus $G$ is
+regular.
+
+(ii) $(G\otimes G')(G\otimes G')^{\mathsf T}=GG^{\mathsf T}\otimes G'G'^{\mathsf T}=NN'I$, and
+$(G\otimes G')\one=G\one\otimes G'\one=rr'\one$, and likewise for the transpose.
+\end{proof}
+
+\begin{corollary}\label{cor:examples}
+The set $\mathcal D$ contains $3$, $15$, $35$ and $4^m-1$ for every $m\ge1$. It contains $4u^2-1$ for every even
+$u$ such that a Hadamard matrix of order $2u$ exists; by the list of orders below $1500$ for which no Hadamard matrix
+is known, quoted in~\cite[Section~1]{Nev24}, this includes every even $u$ with $2u<668$. It contains $4u^2-1$ for
+every odd $u$ in the list of~\cite{XXS}.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:families}(i) with $q=2$ and $q=2^m$ (Sylvester matrices) gives $3$ and $4^m-1$, and with
+$q=2u$ it gives the even $u$. The odd values $u$ come from~\cite{XXS}, whose list begins
+$u=1,3,5,\dots$; $u=3$ gives $35$.
+\end{proof}
+
+\section{Values in small orders}\label{sec:values}
+
+Theorem~\ref{thm:excess} turns the computation of $\|P_{S_H}\|$ into a computation of $\sigma(H)$, which needs
+$2^N$ evaluations of $\|Ht\|_1$ by~\eqref{eq:sigmaL1}. Since $\sigma(H)$ does not change under permutations of rows
+and columns or under sign changes, the norm $\|P_{S_H}\|$ depends only on the equivalence class of $H$ in the sense
+of~\cite[Section~1]{Nev24}. In orders $2$, $4$, $8$ and $12$ there is one class~\cite[Section~1]{Nev24}, so every
+regular simplex with vertices at vertices of $Q_n$, $n=1,3,7,11$, has the same norm. An exact computation gives the
+following values.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$N$ & $n=N-1$ & matrix used & $\sigma(H)$ & $\|P_{S_H}\|=\sigma(H)/N$ & $\sqrt N$ \\ \midrule
+$2$ & $1$ & Sylvester & $2$ & $1$ & $1.414\dots$\\
+$4$ & $3$ & Sylvester & $8$ & $2$ & $2$\\
+$8$ & $7$ & Sylvester & $20$ & $5/2$ & $2.828\dots$\\
+$12$ & $11$ & Paley & $36$ & $3$ & $3.464\dots$\\
+$16$ & $15$ & Sylvester & $64$ & $4$ & $4$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The values for $n=3$ and $n=7$ are $\theta_3=2$ and $\theta_7=5/2$ in~\cite[Section~4]{Nev24}, and the
+value for $n=11$ is the bound $\theta_{11}\le3$ there. For $N=16$ the switching excess of the Sylvester matrix is $64=16^{3/2}$,
+so by Corollary~\ref{cor:eq} its switching class contains a regular matrix and its simplex attains $\sqrt{16}$, while~\cite[Section~4]{Nev24} reports
+regular simplices of norm $7/2$ in dimension $15$; by Theorem~\ref{thm:excess} these come from Hadamard matrices of
+order $16$ with switching excess $56$. In the same way the norms $14/3$ and $9/2$ reported for $n=23$ correspond to
+switching excesses $112$ and $108$.
+
+\begin{remark}
+Since $\theta_n\le\|P_{S_H}\|$ for every Hadamard matrix $H$ of order $n+1$, Theorem~\ref{thm:excess} gives
+\[
+\theta_n\le\frac{1}{n+1}\min_H\sigma(H),
+\]
+the minimum over Hadamard matrices of order $n+1$. The excess literature has mostly studied the opposite extreme, the
+largest excess in a given order~\cite{XXS,HMS}; the smallest switching excess is the quantity that bears on
+$\theta_n$.
+\end{remark}
+
+\section*{Code and data availability}
+No proof depends on a computation. The program \texttt{check\_norm.py} in the repository
+\url{https://github.com/yspennstate/regular-simplex-cube-excess} (Python~3, standard library only) computes, in exact
+rational arithmetic, the norm $\|P_{S_H}\|$ from the barycentric coordinates obtained by solving the linear system,
+without using the Hadamard structure, and the switching excess $\sigma(H)$ by enumeration, for the matrices in the
+table of Section~\ref{sec:values}; it checks $N\|P_{S_H}\|=\sigma(H)$ for $N\le12$ and the construction of
+Proposition~\ref{prop:families}(i) for $q=2$ and $q=4$.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+On 25 November 2026 a Codex agent (OpenAI, model gpt-6.2-astra), given Nevskii's question in a written brief
+among other problems from the same survey, wrote a solution of it: the formula $N\|P_{S_H}\|=\max_{s,t}s^{\mathsf
+T}Ht$, the remark that this is the largest sum of entries in the sign class of $H$, the equality case through
+regular Hadamard matrices and symmetric designs, the exception $n=1$, and the block and Kronecker constructions of
+Proposition~\ref{prop:families}, with a small integer check. Its output was treated as a draft. In December 2026
+Claude Opus~5.5 agents (Anthropic), working in Claude Code, read the draft against the sources, connected it with
+Best's bound and the excess literature~\cite{Best,XXS,HMS}, wrote every proof out in full, wrote and ran
+\texttt{check\_norm.py} in exact arithmetic, opened~\cite{Nev24},~\cite{NU24},~\cite{XXS} and~\cite{HMS} to check
+each cited statement and its number, and wrote the paper; a separate Claude agent then refereed it. Nothing in the
+paper rests on an agent's claim that was not checked in this way. The author chose the line of problems and directed
+the work, and is responsible for every mathematical claim in the paper, for any remaining error, and for decisions
+concerning its dissemination.
+
+The question and the bound~\eqref{eq:nev} are Nevskii's (see~\cite[Section~4]{Nev24} and the earlier papers cited
+there). The correspondence between regular simplices in the cube and Hadamard matrices, and the values for $n\le23$,
+come from the work of Nevskii and Ukhalov recorded in~\cite{Nev24,NU24}. The excess bound is Best's
+\cite{Best}, and its case of equality and the constructions of regular Hadamard matrices are from the work recorded
+in~\cite{XXS,HMS}; the constructions of Proposition~\ref{prop:families} are not claimed as new. The identity of
+Theorem~\ref{thm:excess} and the criterion of Theorem~\ref{thm:dims} are new; the necessity of $n+1$ being a
+square already follows from~\cite[Section~4 and Corollary~9.1]{Nev24}.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+$Q_n$ & the cube $[-1,1]^n$ \\
+$n$, $N$ & the dimension and $N=n+1$ \\
+$S$, $v_j$ & a nondegenerate simplex in $Q_n$ and its vertices \\
+$\lambda_j(x)$ & the barycentric coordinates of $x$ with respect to $S$ \\
+$P_S$, $\|P_S\|$ & the interpolation projector at the vertices of $S$ and its norm on $C(Q_n)$ \\
+$\theta_n$ & the least norm $\|P_S\|$ over simplices $S\subset Q_n$ \\
+$H$, $h_j$ & a Hadamard matrix of order $N$ and its rows \\
+$S_H$ & the simplex whose vertices are the rows of $H$ without the first entry \\
+$\one$, $D_s$ & the all-ones vector and the diagonal matrix with diagonal $s$ \\
+$E(A)$ & the excess of a matrix $A$, the sum of its entries \\
+$\sigma(H)$ & the switching excess $\max_{s,t}s^{\mathsf T}Ht$ (Definition~\ref{def:excess}) \\
+$G$, $r$ & a regular Hadamard matrix and its common row and column sum \\
+$u$ & the integer with $N=4u^2$ for a regular Hadamard matrix \\
+$\mathcal D$ & the set of dimensions in which~\eqref{eq:nev} is attained (Section~\ref{sec:dims}) \\
+$K$, $k_i$, $C_i$, $q$ & the Hadamard matrix of order $q$ in Proposition~\ref{prop:families}, its rows, and
+$C_i=k_i^{\mathsf T}k_i$
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Best} M.~R.~Best, \emph{The excess of a Hadamard matrix}, Indag. Math. \textbf{39} (1977), 357--361;
+statement as given in~\cite[(1)]{XXS}.
+\bibitem{HMS} M.~Hirasaka, K.~Momihara and S.~Suda, \emph{New families of Hadamard matrices with maximum excess},
+preprint, 2017, \arxiv{1712.08984v1}; revised version: \emph{A new approach to the excess problem of Hadamard
+matrices}, Algebr. Comb. \textbf{1} (2018), 697--722, \url{https://doi.org/10.5802/alco.33}. Numbered statements
+are cited from the preprint.
+\bibitem{Nev24} M.~Nevskii, \emph{Geometric estimates in linear interpolation on a cube and a ball}, preprint, 2024,
+\arxiv{2402.11611}.
+\bibitem{NU24} M.~V.~Nevskii and A.~Yu.~Ukhalov, \emph{Estimation of interpolation projectors using Legendre
+polynomials}, Model. Anal. Inform. Sist. \textbf{31} (2024), no.~3, 316--337,
+\url{https://doi.org/10.18255/1818-1015-2024-3-316-337}; English translation in Autom. Control Comput. Sci.
+(2025), \url{https://doi.org/10.3103/S0146411625700336}; preprint \arxiv{2405.01254}.
+\bibitem{ShPerfect} Y.~Shmalo, \emph{Perfect simplices in odd-dimensional cubes and the strictness threshold for
+linear interpolation}, 2026, \url{https://doi.org/10.5281/zenodo.24708268}.
+\bibitem{ShTwo} Y.~Shmalo, \emph{Simplices in a cube with a coordinate taking two values}, 2026,
+\url{https://doi.org/10.5281/zenodo.24751343}.
+\bibitem{XXS} T.~Xia, M.~Xia and J.~Seberry, \emph{Regular Hadamard matrix, maximum excess and SBIBD}, Australas.
+J. Combin. \textbf{27} (2003), 263--275.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
